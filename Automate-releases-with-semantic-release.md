@@ -86,13 +86,13 @@ jobs:
         run: npx semantic-release
 ```
 
+## Update files
+
+Some files are always included in the release, like `README.md` and `LICENSE`.
+Make sure to update them respectively.
+
 ## Github
 
-- set up `alpha` branch as default until 1.0.0 release
-- update the `README.md` file with instructions about semantic-release
-- make sure `LICENSE` file is updated to Apache-2.0
-
-## Authentication
-
+- set up `alpha` branch as default until 1.0.0 version is released. This way all development will result in releases of alpha versions first (`1.0.0-@alpha.x`)
 - make sure `NPM_TOKEN` is added to the repo (preferably on an organisation level). If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
 - `GITHUB_TOKEN` is generated automatically during the github action workflow
