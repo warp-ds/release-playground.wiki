@@ -61,6 +61,35 @@ Build assets to a directory specified in `package.json`'s `"files"` property.
 Some files are always included in the release, like `README.md` and `LICENSE`.
 Make sure to update them respectively.
 
+## Add support for commitizen
+
+As the version published will depend on the commit message structure, add [commitizen](https://github.com/commitizen/cz-cli) to the project to help developers follow this structure. 
+
+- install commitizen
+
+```
+npm install -g commitizen
+```
+
+- install cz-conventional-changelog as dev dependency
+
+```
+pnpm i -D cz-conventional-changelog
+```
+
+- add config and `commit` script to `package.json`
+```
+"scripts": {
+  "commit": "cz",
+},
+...
+"config": {
+    "commitizen": {
+      "path": "./node_modules/cz-conventional-changelog"
+    }
+  }
+```
+
 ## Github
 
 - set up `alpha` branch as default until 1.0.0 version is released. This way all development will result in releases of alpha versions first (`1.0.0-@alpha.x`)
