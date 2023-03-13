@@ -49,42 +49,12 @@ Read more on semantic-release configuration [here](https://semantic-release.gitb
 
 Build assets to a directory specified in `package.json`'s `"files"` property.
 
-## Add a release step to github actions workflow
+## Add Github Actions workflows
 
-Create a `release.yml` file in `.github/workflows/` directory on the root of the project with the following setup:
+- add a [pr-title-linter.yml file](https://github.com/warp-ds/release-playground/blob/next/.github/workflows/pr-title-linter.yml) to ensure titles of PRs that can be squashed to `alpha` are following [conventional commits](https://www.conventionalcommits.org/en/v1.0.0/#summary)
+- add a [release.yml file](https://github.com/warp-ds/release-playground/blob/next/.github/workflows/release.yml) to `.github/workflows/` directory in order to trigger a release job with semantic-release 
+- add an [update-dev-branch.yml file](https://github.com/warp-ds/release-playground/blob/next/.github/workflows/update-next.yml) to make sure the `alpha`/`next` branch is always up to date with the lastest `main`/`master`. This is necessary to avoid git history divergence when a release to NPM results in a semantic-release-bot commit being pushed to `main`/`master` after a merge from `alpha`/`next`
 
-```
-name: Release
-on:
-  push:
-    branches:
-      - main
-      - next
-jobs:
-  release:
-    name: Release
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      - name: Setup Node.js
-        uses: actions/setup-node@v3
-        with:
-          node-version: current
-      - uses: pnpm/action-setup@v2
-        with:
-          version: 7
-          run_install: true
-      - name: Install dependencies
-        run: pnpm install
-      - name: Build
-        run: pnpm build
-      - name: Release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx semantic-release
-```
 
 ## Update files
 
