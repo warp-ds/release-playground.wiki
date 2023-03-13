@@ -1,5 +1,3 @@
-# Automate releases with semantic-release
-
 ## Install dependencies
 
 Install semantic-release and its plugins as dev dependencies
