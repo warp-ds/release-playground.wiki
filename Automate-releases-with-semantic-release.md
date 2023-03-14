@@ -102,3 +102,40 @@ pnpm i -D cz-conventional-changelog
 - set up `alpha` branch as default until 1.0.0 version is released. This way all development will result in releases of alpha versions first (`1.0.0-@alpha.x`)
 - make sure `NPM_TOKEN` is added to the repo (preferably on an organisation level). If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
 - `GITHUB_TOKEN` is generated automatically during the github action workflow
+
+## 6. Add support automated Eik releases ([official Eik docs](https://eik.dev/))
+
+- make sure `EIK_TOKEN` is added to the repo or organisation your repo is living in. If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
+- add `"eik:login": "npx @eik/cli login"` to the `scripts` in `package.json` - The login command will ask for a server URL and a server key. Once the server key from the previous step is entered, the client will authenticate with the server ([more info here](https://eik.dev/docs/client_login#the-eik-login-command)). 
+- add `"eik:publish": "npx @eik/cli publish"`to the `scripts` in `package.json` - upload assets to a server ([more info in the docs](https://eik.dev/docs/client_login#once-logged-in))
+
+Example on how it can look like after 2 previous steps 👇: 
+```
+  "scripts": {
+    "eik:login": "npx @eik/cli login",
+    "eik:publish": "npx @eik/cli publish"
+  },
+```
+- define following Eik configuration in the `package.json`. Values placed in this configuration tell the Eik client where the Eik server is located, which files to package, name, version and so on. Eik will use the `name` and `version` fields from `package.json` if they are omitted the configuration.
+
+```
+"eik": {
+  "server": "https://assets.finn.no",
+  "type": "package",
+  "files": "./dist/eik"
+},
+```
+
+It is also possible to add the configuration to the `eik.json`. Be aware that in that case you'll need to provide both `name` and `version` manually in the file. More info [here](https://eik.dev/docs/overview_eik_json) in the official docs
+
+- make sure you have an Eik login and publish step in the `release.yml` (Make also sure you have the `build` step updated if you need to build assets for Eik, if applicable)
+```
+- name: Eik login and publish
+  run: pnpm run eik:login -k $EIK_TOKEN && pnpm run eik:publish || true
+  env:
+    EIK_TOKEN: ${{ secrets.EIK_TOKEN }}
+```
+
+
+ 
+
