@@ -103,7 +103,7 @@ pnpm i -D cz-conventional-changelog
 - make sure `NPM_TOKEN` is added to the repo (preferably on an organisation level). If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
 - `GITHUB_TOKEN` is generated automatically during the github action workflow
 
-## 6. Add support automated Eik releases ([official Eik docs](https://eik.dev/))
+## 8. Add support automated Eik releases ([official Eik docs](https://eik.dev/))
 
 - make sure `EIK_TOKEN` is added to the repo or organisation your repo is living in. If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
 - add `"eik:login": "npx @eik/cli login"` to the `scripts` in `package.json` - The login command will ask for a server URL and a server key. Once the server key from the previous step is entered, the client will authenticate with the server ([more info here](https://eik.dev/docs/client_login#the-eik-login-command)). 
