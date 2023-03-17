@@ -106,14 +106,15 @@ pnpm i -D cz-conventional-changelog
 ## 8. Add support for automated Eik releases ([official Eik docs](https://eik.dev/))
 
 - make sure `EIK_TOKEN` is added to the repo or organisation your repo is living in. If not available, ask [Warp core team](https://github.com/orgs/warp-ds/teams/warp-core-team) for help.
-- add `"eik:login": "npx @eik/cli login"` to the `scripts` in `package.json` - The login command will ask for a server URL and a server key. Once the server key from the previous step is entered, the client will authenticate with the server ([more info here](https://eik.dev/docs/client_login#the-eik-login-command)). 
-- add `"eik:publish": "npx @eik/cli publish"`to the `scripts` in `package.json` - upload assets to a server ([more info in the docs](https://eik.dev/docs/client_login#once-logged-in))
+- install `@eik/cli` as dev dependency
+- add `"eik:login": "eik login"` to the `scripts` in `package.json` - The login command will ask for a server URL and a server key. Once the server key from the previous step is entered, the client will authenticate with the server ([more info here](https://eik.dev/docs/client_login#the-eik-login-command)). 
+- add `"eik:publish": "eik publish"`to the `scripts` in `package.json` - upload assets to a server ([more info in the docs](https://eik.dev/docs/client_login#once-logged-in))
 
 Example on how it can look like after 2 previous steps 👇: 
 ```
   "scripts": {
-    "eik:login": "npx @eik/cli login",
-    "eik:publish": "npx @eik/cli publish"
+    "eik:login": "eik login",
+    "eik:publish": "eik publish"
   },
 ```
 - define following Eik configuration in the `package.json`. Values placed in this configuration tell the Eik client where the Eik server is located, which files to package, name, version and so on. Eik will use the `name` and `version` fields from `package.json` if they are omitted the configuration.
